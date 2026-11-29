@@ -6,7 +6,7 @@
 
 ![Solo mode: the big screen and the phone side by side](docs/demo.gif)
 
-I built this for a team article presentation in Cross-Cultural Marketing at National Tsing Hua University. Instead of a slide-based quiz, the class plays a real-time game built on the paper's findings: why signs matter most at airports, why staff matter most in restaurants, and why no single part of a service space wins everywhere.
+We built this for a team article presentation in Cross-Cultural Marketing at National Tsing Hua University. Instead of a slide-based quiz, the class plays a real-time game built on the paper's findings: why signs matter most at airports, why staff matter most in restaurants, and why no single part of a service space wins everywhere.
 
 | Big screen | Phone |
 |---|---|
@@ -89,4 +89,4 @@ All questions and numbers come from the paper's Tables 2–4. ρ values are corr
 
 ## Credits
 
-Designed and built by [Nahathai Wonganawat](https://github.com/nahathaiw). Code is released under the [MIT License](LICENSE).
+Designed and built by [Nahathai Wonganawat](https://github.com/nahathaiw) and Poonsook Wattanakul. Code is released under the [MIT License](LICENSE).
