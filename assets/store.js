@@ -3,7 +3,7 @@
 //  • Demo mode (no setup): localStorage + BroadcastChannel, so several tabs
 //    on one computer can play together. Used automatically until a Firebase
 //    config is filled in, or forced with ?demo in the URL.
-import { firebaseConfig } from './firebase-config.js';
+import { firebaseConfig } from './firebase-config.js?v=5';
 
 const params = new URLSearchParams(location.search);
 export const DEMO = params.has('demo') || !firebaseConfig.apiKey;

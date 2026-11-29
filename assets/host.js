@@ -1,9 +1,9 @@
-import { SLIDES } from './content.js';
-import { connect, DEMO, TS, newRoomCode } from './store.js';
-import { derive, makeHost } from './game.js';
-import { renderStage } from './views.js';
-import { qrSvg } from './qr.js';
-import { poke } from './cafe3d.js';
+import { SLIDES } from './content.js?v=5';
+import { connect, DEMO, TS, newRoomCode } from './store.js?v=5';
+import { derive, makeHost } from './game.js?v=5';
+import { renderStage } from './views.js?v=5';
+import { qrSvg } from './qr.js?v=5';
+import { poke } from './cafe3d.js?v=5';
 
 const params = new URLSearchParams(location.search);
 let room = (params.get('room') || '').toUpperCase().replace(/[^A-Z0-9]/g, '');

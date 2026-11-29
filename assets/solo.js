@@ -1,10 +1,10 @@
 // Solo mode: the real game engine, running in memory, with simulated classmates.
 // Bot answers and words are made up for the demo; the questions and findings are real.
-import { SLIDES } from './content.js';
-import { memoryStore, TS } from './store.js';
-import { derive, makeHost, rankOf } from './game.js';
-import { renderStage, renderPhone } from './views.js';
-import { poke, enableTilt } from './cafe3d.js';
+import { SLIDES } from './content.js?v=5';
+import { memoryStore, TS } from './store.js?v=5';
+import { derive, makeHost, rankOf } from './game.js?v=5';
+import { renderStage, renderPhone } from './views.js?v=5';
+import { poke, enableTilt } from './cafe3d.js?v=5';
 
 const BOTS = ['Mei', 'Arun', 'Ploy', 'Kai', 'Yu-Ting', 'Sam', 'Hao', 'Nina', 'Jun', 'Lucas', 'Aiko', 'Ben',
   'Fah', 'Wei', 'Omar', 'Lena', 'Tao', 'Mira', 'Jia', 'Noah', 'Pim', 'Ravi', 'Chen', 'Ana'];

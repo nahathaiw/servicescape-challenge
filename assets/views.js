@@ -2,9 +2,9 @@
 // Each view is rebuilt only when its "key" (slide + phase + local state) changes;
 // between rebuilds, live bits (timer, counts, names, words) are patched in place
 // so the animated pictures never restart.
-import { ART } from './art.js';
-import { LETTERS, DIMENSIONS, CORR_NOTE, PAPER, esc } from './content.js';
-import { ENABLED as HAS3D, attach3D, tiltNeedsPermission, tiltEnabled } from './cafe3d.js';
+import { ART } from './art.js?v=5';
+import { LETTERS, DIMENSIONS, CORR_NOTE, PAPER, esc } from './content.js?v=5';
+import { ENABLED as HAS3D, attach3D, tiltNeedsPermission, tiltEnabled } from './cafe3d.js?v=5';
 
 const pic = (art, cls = '') => `<div class="pic ${cls}"><div class="frame">${ART[art]()}</div></div>`;
 // The exploded 3D café (falls back to a drawing when 3D is off).

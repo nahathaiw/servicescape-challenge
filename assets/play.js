@@ -1,8 +1,8 @@
-import { connect, DEMO, TS } from './store.js';
-import { derive, rankOf } from './game.js';
-import { renderPhone } from './views.js';
-import { esc } from './content.js';
-import { poke, enableTilt } from './cafe3d.js';
+import { connect, DEMO, TS } from './store.js?v=5';
+import { derive, rankOf } from './game.js?v=5';
+import { renderPhone } from './views.js?v=5';
+import { esc } from './content.js?v=5';
+import { poke, enableTilt } from './cafe3d.js?v=5';
 
 const params = new URLSearchParams(location.search);
 const room = (params.get('room') || '').toUpperCase().replace(/[^A-Z0-9]/g, '');

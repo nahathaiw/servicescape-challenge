@@ -1,6 +1,6 @@
 // Game logic shared by the live host, the phones and solo mode.
-import { SLIDES, QUIZ_IDS, scoreFor } from './content.js';
-import { TS } from './store.js';
+import { SLIDES, QUIZ_IDS, scoreFor } from './content.js?v=5';
+import { TS } from './store.js?v=5';
 
 export function derive(data, now) {
   const st = data?.state || { i: 0, id: 'lobby', phase: 'ready' };

@@ -1,7 +1,7 @@
 // The exploded café: a tiny hand-rolled 3D renderer on <canvas>, no libraries.
 // Five layers, one per servicescape dimension, drift apart and click back together.
 // Big screen: follows the mouse. Phones: tilt or drag. Anyone can "poke" it.
-import { DIMENSIONS } from './content.js';
+import { DIMENSIONS } from './content.js?v=5';
 
 const K = '#111111', Y = '#FFD600', C = '#F4F1E9', C2 = '#E9E4D6', GREY = '#6b6658';
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -140,15 +140,21 @@ export function mountCafe(canvas, opts = {}) {
     jig: [0, 0, 0, 0, 0], jigV: [0, 0, 0, 0, 0], bursts: [], t0: performance.now() };
   let W = 0, H = 0, raf = 0, last = performance.now();
 
+  // Size from the parent box (never from the canvas itself), so the canvas can't feed back into its own size.
+  const box = canvas.parentElement;
+  Object.assign(canvas.style, { position: 'absolute', inset: '0', display: 'block', width: '100%', height: '100%' });
+  if (getComputedStyle(box).position === 'static') box.style.position = 'relative';
+  if (!box.clientHeight) box.style.minHeight = `${Math.round((box.clientWidth || 300) * 0.66)}px`;
   const size = () => {
-    const r = canvas.getBoundingClientRect(), lw = canvas.offsetWidth || r.width, lh = canvas.offsetHeight || r.height;
+    const lw = box.clientWidth, lh = box.clientHeight, r = box.getBoundingClientRect();
     if (!lw || !lh) return;
-    const ratio = Math.min(2.5, (r.width / lw) * (devicePixelRatio || 1));
-    W = lw; H = lh;
-    canvas.width = Math.round(lw * ratio); canvas.height = Math.round(lh * ratio);
-    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    const ratio = Math.min(2.5, Math.max(0.5, (r.width / lw) * (devicePixelRatio || 1)));
+    const pw = Math.min(4096, Math.round(lw * ratio)), ph = Math.min(4096, Math.round(lh * ratio));
+    if (canvas.width === pw && canvas.height === ph && W === lw && H === lh) return;
+    W = lw; H = lh; canvas.width = pw; canvas.height = ph;
+    ctx.setTransform(pw / lw, 0, 0, ph / lh, 0, 0);
   };
-  const ro = new ResizeObserver(size); ro.observe(canvas); size();
+  const ro = new ResizeObserver(size); ro.observe(box); size();
 
   // Drag to rotate (phones without tilt, or anyone who likes dragging).
   canvas.addEventListener('pointerdown', e => { st.drag = [e.clientX, e.clientY, ...st.dragOff]; canvas.setPointerCapture?.(e.pointerId); });
