@@ -77,6 +77,11 @@
   .black .mono{color:var(--y);font-size:12px;display:block;margin-bottom:8px}
   .black p+p{margin-top:12px}
 
+  .deckrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:36px;align-items:center}
+  .deckthumbs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .deckthumbs a{display:block;border:2px solid var(--k);transition:transform .2s}
+  .deckthumbs a:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--k)}
+  .deckthumbs img{width:100%;height:auto;display:block}
   .tech{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:2.5px solid var(--k)}
   .tech div{padding:20px 22px 22px 0;border-bottom:2.5px solid var(--k)}
   .tech div:not(:nth-child(3n)){border-right:2.5px solid var(--k)}
@@ -87,7 +92,7 @@
   footer p{max-width:720px}
 
   @media (max-width:900px){
-    .cover,.steps,.find{grid-template-columns:minmax(0,1fr)}
+    .cover,.steps,.find,.deckrow{grid-template-columns:minmax(0,1fr)}
     .cover .r{border-left:0;border-top:2.5px solid var(--k);min-height:260px;order:-1}
     .dims{grid-template-columns:minmax(0,1fr)}
     .dims div{border-right:0;border-bottom:2.5px solid var(--k);display:grid;grid-template-columns:48px 1fr;gap:4px 12px}
@@ -102,7 +107,7 @@
 <body>
 <header class="nav">
   <a class="brand" href="./"><i>✱</i>Servicescape Challenge</a>
-  <nav class="links mono"><a class="hide-s" href="#how">How it works</a><a class="hide-s" href="#research">Research</a><a href="solo.html">Play</a><a href="host.html">Host</a></nav>
+  <nav class="links mono"><a class="hide-s" href="#how">How it works</a><a class="hide-s" href="#research">Research</a><a href="slides.html">Slides</a><a href="solo.html">Play</a><a href="host.html">Host</a></nav>
 </header>
 
 <main>
@@ -142,8 +147,25 @@
     </div>
   </section>
 
+  <section class="band" id="slides">
+    <div class="rule mono"><span>02 · The presentation</span><span>25 slides</span></div>
+    <div class="deckrow">
+      <div>
+        <h2>The slides behind the game</h2>
+        <p class="lead">The game was Part 3 of our team presentation. Parts 1 and 2 walk through the paper and four real-world cases: Starbucks, Starbucks Kyoto, Haidilao and Taoyuan Airport's Terminal 3.</p>
+        <p style="margin-top:18px"><a class="btn" href="slides.html">View all 25 slides →</a></p>
+      </div>
+      <div class="deckthumbs">
+        <a href="slides.html#slide-5"><img src="slides/thumbs/05.jpg" alt="Slide 5: Five dimensions, one café" loading="lazy" width="400" height="225"></a>
+        <a href="slides.html#slide-13"><img src="slides/thumbs/13.jpg" alt="Slide 13: By sector, the goal decides" loading="lazy" width="400" height="225"></a>
+        <a href="slides.html#slide-22"><img src="slides/thumbs/22.jpg" alt="Slide 22: Haidilao, staff as the space" loading="lazy" width="400" height="225"></a>
+        <a href="slides.html#slide-23"><img src="slides/thumbs/23.jpg" alt="Slide 23: Taoyuan T3, find your gate" loading="lazy" width="400" height="225"></a>
+      </div>
+    </div>
+  </section>
+
   <section class="band" id="research">
-    <div class="rule mono"><span>02 · The research</span><span>Wang, Wu, Gao & Mattila · 2025</span></div>
+    <div class="rule mono"><span>03 · The research</span><span>Wang, Wu, Gao & Mattila · 2025</span></div>
     <h2>Five parts of every service space</h2>
     <p class="lead">A servicescape is the physical setting where a service happens and where staff and customers meet. The paper pooled 80 studies to compare five of its dimensions side by side.</p>
     <div class="dims" id="dims"></div>
@@ -170,7 +192,7 @@
   </section>
 
   <section class="band" id="build">
-    <div class="rule mono"><span>03 · Under the hood</span><span>No framework · no build step</span></div>
+    <div class="rule mono"><span>04 · Under the hood</span><span>No framework · no build step</span></div>
     <h2>How it's built</h2>
     <div class="tech">
       <div><h3>Realtime rooms</h3><p>Firebase Realtime Database syncs the host and every phone. Each game gets its own five-letter room.</p></div>

@@ -2,7 +2,7 @@
 
 **A live classroom quiz and poll game that turns a meta-analysis of 80 studies into six minutes of play. Phones in hand, results on the big screen.**
 
-**[▶ Play it solo](https://nahathaiw.github.io/servicescape-challenge/solo.html)** · [Project page](https://nahathaiw.github.io/servicescape-challenge/) · [Host a live game](https://nahathaiw.github.io/servicescape-challenge/host.html)
+**[▶ Play it solo](https://nahathaiw.github.io/servicescape-challenge/solo.html)** · [Project page](https://nahathaiw.github.io/servicescape-challenge/) · [Slides](https://nahathaiw.github.io/servicescape-challenge/slides.html) · [Host a live game](https://nahathaiw.github.io/servicescape-challenge/host.html)
 
 ![Solo mode: the big screen and the phone side by side](docs/demo.gif)
 
@@ -43,6 +43,7 @@ Presenter keys: `→` / `Space` / clicker = next step, `←` = back, `F` = fulls
 ```
 index.html            project page
 solo.html             play alone against simulated classmates
+slides.html           the team presentation (25 slides) the game was part of
 host.html             big screen for the presenter
 play.html             phone view for players
 assets/
@@ -54,6 +55,7 @@ assets/
   host.js · play.js · solo.js   page controllers
   firebase-config.js  your Firebase web config goes here
 database.rules.json   Realtime Database security rules
+slides/               slide images (student IDs removed)
 ```
 
 ## Run it locally
