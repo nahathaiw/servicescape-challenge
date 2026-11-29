@@ -1,0 +1,46 @@
+{
+  "rules": {
+    "rooms": {
+      "$room": {
+        ".read": true,
+        "owner": {
+          ".write": "auth != null && !data.exists() && newData.val() === auth.uid"
+        },
+        "createdAt": {
+          ".write": "auth != null && root.child('rooms/' + $room + '/owner').val() === auth.uid"
+        },
+        "state": {
+          ".write": "auth != null && root.child('rooms/' + $room + '/owner').val() === auth.uid"
+        },
+        "points": {
+          ".write": "auth != null && root.child('rooms/' + $room + '/owner').val() === auth.uid"
+        },
+        "players": {
+          "$uid": {
+            ".write": "auth != null && (auth.uid === $uid || root.child('rooms/' + $room + '/owner').val() === auth.uid)",
+            ".validate": "newData.child('name').isString() && newData.child('name').val().length >= 1 && newData.child('name').val().length <= 20"
+          }
+        },
+        "answers": {
+          ".write": "auth != null && root.child('rooms/' + $room + '/owner').val() === auth.uid",
+          "$slide": {
+            "$uid": {
+              ".write": "auth != null && auth.uid === $uid && !data.exists() && root.child('rooms/' + $room + '/state/id').val() === $slide && root.child('rooms/' + $room + '/state/phase').val() === 'question'",
+              ".validate": "newData.child('c').isNumber() && newData.child('c').val() >= 0 && newData.child('c').val() <= 3 && newData.child('t').val() <= now"
+            }
+          }
+        },
+        "words": {
+          ".write": "auth != null && root.child('rooms/' + $room + '/owner').val() === auth.uid",
+          "$uid": {
+            "$k": {
+              ".write": "auth != null && auth.uid === $uid && !data.exists() && root.child('rooms/' + $room + '/state/id').val() === 'cloud' && root.child('rooms/' + $room + '/state/phase').val() === 'question'",
+              ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 30 && ($k === 'w0' || $k === 'w1' || $k === 'w2')"
+            }
+          }
+        },
+        "$other": { ".validate": false }
+      }
+    }
+  }
+}

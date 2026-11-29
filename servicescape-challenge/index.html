@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#F4F1E9">
+<title>The Servicescape Challenge</title>
+<meta name="description" content="A live classroom quiz and poll game that turns a meta-analysis of 80 studies into six minutes of play. Phones in hand, results on the big screen.">
+<meta property="og:title" content="The Servicescape Challenge">
+<meta property="og:description" content="A live classroom quiz game built on a meta-analysis of 80 studies. Play it solo in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://nahathaiw.github.io/servicescape-challenge/docs/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23FFD600'/%3E%3Ctext x='16' y='24' font-size='22' text-anchor='middle' font-family='monospace' font-weight='700'%3E%E2%9C%B1%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@500;600;700&family=Inter:wght@400;600;700&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  /* VOICE: the team's slide deck, turned into a site. IDEA: a printed conference handout.
+     PICTURE: the deck's line-drawn café, animated. COLOUR: cream ground, black ink, one yellow.
+     TYPE: Archivo Narrow titles, Inter text, JetBrains Mono labels. LAYOUT: deck-style ruled bands. */
+  body{font-size:17px;line-height:1.55;overflow-x:clip}
+  a{color:inherit}
+  .nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px max(4vw,16px);border-bottom:3px solid var(--k)}
+  .nav a{text-decoration:none}
+  .brand{font-family:var(--display);font-weight:700;font-size:22px;text-transform:uppercase}
+  .brand i{font-style:normal;background:var(--y);padding:0 6px;margin-right:6px}
+  .nav .links{display:flex;gap:20px;font-size:12px;white-space:nowrap}
+  @media (max-width:600px){.brand{font-size:17px}.nav .links{gap:12px}}
+  .band{padding:clamp(36px,5vw,72px) max(4vw,16px);max-width:1320px;margin:0 auto}
+  .rule{border-top:3px solid var(--k);padding-top:12px;font-size:12px;display:flex;justify-content:space-between;gap:12px;margin-bottom:18px}
+  h2{font-family:var(--display);font-weight:700;font-size:clamp(36px,5vw,58px);line-height:1;text-transform:uppercase;margin-bottom:18px;text-wrap:balance}
+
+  .hero h1{font-family:var(--display);font-weight:700;font-size:clamp(40px,11vw,150px);line-height:.88;overflow-wrap:anywhere;text-transform:uppercase;letter-spacing:-.02em}
+  .cover{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);border:2.5px solid var(--k);margin-top:22px}
+  .cover .l{padding:clamp(20px,3vw,36px);display:flex;flex-direction:column;gap:18px}
+  .cover .r{background:var(--c2);border-left:2.5px solid var(--k);min-height:360px;display:flex}
+  .cover .r .art{flex:1}
+  .serif{font-family:var(--serif);font-style:italic;font-size:clamp(24px,2.6vw,32px);line-height:1.15}
+  .lead{font-size:18px;max-width:560px}
+  .stat{background:var(--y);padding:18px 22px}
+  .stat b{font-family:var(--display);font-weight:700;font-size:clamp(40px,5vw,56px);line-height:1;display:block;text-transform:uppercase}
+  .stat span{font-size:12px}
+  .ctas{display:flex;flex-wrap:wrap;gap:12px;align-items:stretch}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 22px;border:2.5px solid var(--k);
+    font-family:var(--display);font-weight:700;font-size:21px;text-transform:uppercase;text-decoration:none;background:var(--c)}
+  .btn.primary{background:var(--k);color:var(--y)}
+  .btn:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--k)}
+  .btn:focus-visible,.joinf input:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+  .joinf{display:flex;border:2.5px solid var(--k);min-height:52px}
+  .joinf input{border:0;background:#fff;font:600 16px var(--mono);text-transform:uppercase;letter-spacing:.15em;width:9.5em;padding:0 12px}
+  .joinf button{border:0;border-left:2.5px solid var(--k);background:var(--y);font-family:var(--mono);font-weight:700;font-size:13px;padding:0 14px}
+
+  .steps{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:36px;align-items:start}
+  .step3{display:flex;flex-direction:column;border-top:2.5px solid var(--k)}
+  .step3>div{display:grid;grid-template-columns:64px 1fr;gap:16px;padding:18px 0;border-bottom:2.5px solid var(--k)}
+  .step3 b{font-family:var(--display);font-weight:700;font-size:48px;line-height:1}
+  .step3 h3{font-size:19px;margin-bottom:2px}
+  .mini{width:100%;aspect-ratio:16/9;position:relative;overflow:hidden;border:2.5px solid var(--k);box-shadow:10px 10px 0 var(--k)}
+  .mini .stage{position:absolute;left:0;top:0}
+  .cap{font-size:12px;color:var(--mute);margin-top:18px}
+
+  .dims{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border:2.5px solid var(--k);margin:26px 0 34px}
+  .dims div{padding:18px;border-right:2.5px solid var(--k)}
+  .dims div:last-child{border-right:0}
+  .dims b{font-family:var(--display);font-weight:700;font-size:40px;line-height:1;display:block}
+  .dims h3{font-size:17px;line-height:1.2;margin:8px 0 4px}
+  .dims p{font-size:14px;color:var(--mute);line-height:1.4}
+  .dims .soc{background:var(--c2)}
+  table{width:100%;border-collapse:collapse;font-size:16px}
+  th{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;text-align:left;padding:10px 12px;border-bottom:2.5px solid var(--k)}
+  td{padding:14px 12px;border-bottom:1.5px solid var(--k)}
+  td.num{font-family:var(--mono);font-weight:700;text-align:right;white-space:nowrap}
+  tr.hi td{background:var(--y)}
+  .find{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:36px;align-items:start}
+  .black{background:var(--k);color:var(--c);padding:26px 28px}
+  .black .mono{color:var(--y);font-size:12px;display:block;margin-bottom:8px}
+  .black p+p{margin-top:12px}
+
+  .tech{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:2.5px solid var(--k)}
+  .tech div{padding:20px 22px 22px 0;border-bottom:2.5px solid var(--k)}
+  .tech div:not(:nth-child(3n)){border-right:2.5px solid var(--k)}
+  .tech div:not(:nth-child(3n+1)){padding-left:22px}
+  .tech h3{font-size:18px;margin-bottom:6px}
+  .tech p{font-size:15px;color:#333}
+  footer{border-top:3px solid var(--k);padding:28px max(4vw,16px) 40px;font-size:14px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+  footer p{max-width:720px}
+
+  @media (max-width:900px){
+    .cover,.steps,.find{grid-template-columns:minmax(0,1fr)}
+    .cover .r{border-left:0;border-top:2.5px solid var(--k);min-height:260px;order:-1}
+    .dims{grid-template-columns:minmax(0,1fr)}
+    .dims div{border-right:0;border-bottom:2.5px solid var(--k);display:grid;grid-template-columns:48px 1fr;gap:4px 12px}
+    .dims div:last-child{border-bottom:0}.dims b{grid-row:span 2;font-size:32px}.dims h3{margin:0}
+    .tech{grid-template-columns:minmax(0,1fr)}
+    .tech div{border-right:0!important;padding-left:0!important}
+    .nav .links .hide-s{display:none}
+  }
+  @media (max-width:600px){ table{font-size:14px} th,td{padding:10px 6px} .col-goal{display:none} }
+</style>
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="./"><i>✱</i>Servicescape Challenge</a>
+  <nav class="links mono"><a class="hide-s" href="#how">How it works</a><a class="hide-s" href="#research">Research</a><a href="solo.html">Play</a><a href="host.html">Host</a></nav>
+</header>
+
+<main>
+  <section class="band hero">
+    <div class="rule mono"><span>Interactive classroom game ✱ Cross-Cultural Marketing</span><span>NTHU · 2026</span></div>
+    <h1>The Servicescape Challenge</h1>
+    <div class="cover">
+      <div class="l">
+        <div class="serif">a live quiz built on a meta-analysis of 80 studies</div>
+        <p class="lead">Why do signs matter most at the airport, but staff matter most in a restaurant? Your class finds out in six minutes, phones in hand, with the results on the big screen.</p>
+        <div class="stat"><b>80 studies</b><span class="mono">23 sectors · 25 countries · 2000–2023</span></div>
+        <div class="ctas">
+          <a class="btn primary" href="solo.html">Play solo →</a>
+          <a class="btn" href="host.html">Host a live game</a>
+          <form class="joinf" id="join" autocomplete="off"><input id="code" maxlength="6" placeholder="Code" aria-label="Room code"><button>Join</button></form>
+        </div>
+      </div>
+      <div class="r" id="heroArt"></div>
+    </div>
+  </section>
+
+  <section class="band" id="how">
+    <div class="rule mono"><span>01 · How it works</span><span>About 6 minutes</span></div>
+    <div class="steps">
+      <div>
+        <h2>One screen, thirty phones</h2>
+        <div class="step3">
+          <div><b>1</b><div><h3>The host opens the big screen</h3><p>A room code and QR code appear on the projector. No accounts needed.</p></div></div>
+          <div><b>2</b><div><h3>Everyone scans and picks a nickname</h3><p>Phones join in seconds, straight from the camera. No app to install.</p></div></div>
+          <div><b>3</b><div><h3>Quiz, leaderboard, polls, word cloud</h3><p>Three timed questions with speed scoring, a top-3 podium, two opinion polls to discuss, and a live word cloud.</p></div></div>
+        </div>
+      </div>
+      <div>
+        <div class="mini" id="mini"><div class="stage" id="miniStage"></div></div>
+        <p class="cap mono">The big screen after question 1 · sample results</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="research">
+    <div class="rule mono"><span>02 · The research</span><span>Wang, Wu, Gao & Mattila · 2025</span></div>
+    <h2>Five parts of every service space</h2>
+    <p class="lead">A servicescape is the physical setting where a service happens and where staff and customers meet. The paper pooled 80 studies to compare five of its dimensions side by side.</p>
+    <div class="dims" id="dims"></div>
+    <div class="find">
+      <div>
+        <h3 class="mono" style="font-size:12px;margin-bottom:10px">Strongest dimension by sector · ρ on a 0–1 scale</h3>
+        <table>
+          <thead><tr><th>Sector</th><th class="col-goal">Customer's main goal</th><th>Strongest dimension</th><th style="text-align:right">ρ</th></tr></thead>
+          <tbody>
+            <tr><td>Airport</td><td class="col-goal">Get from A to B</td><td>Signs & symbols</td><td class="num">0.76</td></tr>
+            <tr><td>Convention centre</td><td class="col-goal">Explore freely</td><td>Layout & functionality</td><td class="num">0.56</td></tr>
+            <tr><td>Retail</td><td class="col-goal">Enjoy and relax</td><td>Ambient conditions</td><td class="num">0.79</td></tr>
+            <tr class="hi"><td>Restaurant</td><td class="col-goal">Mixed: taste, mood, company</td><td>Employees</td><td class="num">0.80</td></tr>
+          </tbody>
+        </table>
+        <p class="cap mono">Source ✱ Wang et al. 2025, Table 3</p>
+      </div>
+      <div class="black">
+        <span class="mono">The big idea</span>
+        <p>Every dimension raises satisfaction (overall ρ 0.68), but none is best everywhere. People notice what helps them do what they came to do, and industry and culture shape that goal.</p>
+        <p>ρ values are corrected correlations: they show how strongly things are linked, not proof of cause.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="build">
+    <div class="rule mono"><span>03 · Under the hood</span><span>No framework · no build step</span></div>
+    <h2>How it's built</h2>
+    <div class="tech">
+      <div><h3>Realtime rooms</h3><p>Firebase Realtime Database syncs the host and every phone. Each game gets its own five-letter room.</p></div>
+      <div><h3>Fair speed scoring</h3><p>Answers carry server timestamps, so a slow phone doesn't cost points: 1,000 for instant, 500 at the buzzer.</p></div>
+      <div><h3>Security rules</h3><p>Only the host can advance slides. One answer per player, accepted only while the timer is open.</p></div>
+      <div><h3>Hand-drawn SVG</h3><p>Nine line illustrations in the deck's style, animated with CSS and paused for reduced-motion users.</p></div>
+      <div><h3>Three ways to play</h3><p>Live with Firebase, an offline demo across browser tabs, or solo with simulated classmates, all on one game engine.</p></div>
+      <div><h3>Plain web</h3><p>Vanilla JavaScript modules and CSS, hosted free on GitHub Pages. It loads fast on a campus network.</p></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p><b>Designed and built by <a href="https://github.com/nahathaiw">Nahathai Wonganawat</a></b> for a team article presentation in Cross-Cultural Marketing at National Tsing Hua University.</p>
+  <p class="mono" style="font-size:11px" id="cite"></p>
+</footer>
+
+<script type="module">
+{
+  const { ART } = await import('./assets/art.js');
+  const { DIMENSIONS, PAPER, SLIDES, esc } = await import('./assets/content.js');
+  const { renderStage } = await import('./assets/views.js');
+
+  document.getElementById('heroArt').innerHTML = ART.cafe();
+  document.getElementById('dims').innerHTML = DIMENSIONS.map(([t, d], i) =>
+    `<div class="${i > 2 ? 'soc' : ''}"><b>${i + 1}</b><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join('');
+  document.getElementById('cite').innerHTML = `${esc(PAPER.cite)} <a href="${PAPER.doi}">DOI ↗</a>`;
+
+  // A real render of the big screen, with sample numbers.
+  const mini = document.getElementById('mini'), st = document.getElementById('miniStage');
+  const q1 = SLIDES.find(s => s.id === 'q1');
+  const draw = () => {
+    renderStage(st, { slide: q1, phase: 'reveal', idx: 1, total: SLIDES.length, mode: 'solo', counts: [2, 4, 2, 17],
+      players: [], answered: 25, left: 0, leftExact: 0, board: [], words: [] });
+    st.style.transform = `scale(${mini.clientWidth / 1600})`;
+  };
+  new ResizeObserver(draw).observe(mini);
+
+  document.getElementById('join').addEventListener('submit', e => {
+    e.preventDefault();
+    const c = document.getElementById('code').value.trim().toUpperCase();
+    location.href = c ? `play.html?room=${encodeURIComponent(c)}` : 'play.html';
+  });
+}
+</script>
+</body>
+</html>

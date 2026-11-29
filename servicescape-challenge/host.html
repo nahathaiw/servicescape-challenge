@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Host · The Servicescape Challenge</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23FFD600'/%3E%3Ctext x='16' y='24' font-size='22' text-anchor='middle' font-family='monospace' font-weight='700'%3E%E2%9C%B1%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@500;600;700&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  html,body{height:100%;overflow:hidden;background:var(--k)}
+  #stage{position:absolute;left:0;top:0}
+  .ctl{position:fixed;right:18px;bottom:16px;display:flex;gap:8px;align-items:center;opacity:0;transition:opacity .3s;z-index:5}
+  body.awake .ctl,.ctl:hover,.ctl:focus-within,body.awake #demo,#demo:hover{opacity:1}
+  .ctl button,.ctl a,.ctl span{border:2px solid var(--k);background:var(--c);padding:9px 13px;font-family:var(--mono);font-weight:700;
+    font-size:12px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:var(--k)}
+  .ctl #next{background:var(--y)}
+  .ctl button:disabled{opacity:.4;cursor:default}
+  .ctl #net{width:14px;height:14px;padding:0;background:#3a7d44;border-radius:50%}
+  .ctl #net.off{background:#c0392b}
+  #notice{position:fixed;inset:auto 20px 70px;max-width:620px;margin:auto;background:var(--y);border:3px solid var(--k);padding:18px 22px;font-size:17px;z-index:6}
+  #demo{position:fixed;left:16px;bottom:16px;opacity:0;transition:opacity .3s;background:var(--k);color:var(--y);padding:10px 14px;font-family:var(--mono);font-size:12px;z-index:5}
+  #demo a{color:var(--c)}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+</head>
+<body class="hosting">
+<div class="stage" id="stage"></div>
+<div class="ctl" aria-label="Presenter controls">
+  <span id="net" title="Connected"></span>
+  <span id="pos"></span>
+  <button id="prev" title="Back (←)">←</button>
+  <button id="next" title="Next (→ or space)">Next →</button>
+  <button id="full" title="Fullscreen (F)">⛶</button>
+  <a href="host.html" title="Start a fresh room">New room</a>
+</div>
+<div id="demo" hidden>DEMO MODE · this computer only · <a id="phoneLink" target="_blank">open a test phone ↗</a></div>
+<div id="notice" hidden></div>
+<script type="module" src="assets/host.js"></script>
+</body>
+</html>

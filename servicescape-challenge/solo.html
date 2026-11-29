@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#F4F1E9">
+<title>Play solo · The Servicescape Challenge</title>
+<meta name="description" content="Play The Servicescape Challenge solo: a 6-minute quiz and poll game built on a meta-analysis of 80 studies.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23FFD600'/%3E%3Ctext x='16' y='24' font-size='22' text-anchor='middle' font-family='monospace' font-weight='700'%3E%E2%9C%B1%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@500;600;700&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  body{min-height:100vh}
+  .nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px clamp(16px,3vw,40px);border-bottom:3px solid var(--k);position:relative}
+  .nav a{color:var(--k);text-decoration:none}
+  .brand{font-family:var(--display);font-weight:700;font-size:24px;text-transform:uppercase}
+  .brand i{font-style:normal;background:var(--y);padding:0 6px;margin-right:6px}
+  .nav .links{display:flex;gap:18px;font-size:12px;white-space:nowrap}
+  .nav .links a:hover{text-decoration:underline}
+  .prog{position:absolute;left:0;bottom:-3px;height:3px;background:var(--y);transition:width .6s ease}
+  .wrap{display:flex;gap:36px;align-items:flex-start;padding:28px clamp(16px,3vw,40px) 40px;max-width:1700px;margin:0 auto}
+  .screen{flex:1;min-width:0}
+  .label{font-size:11px;margin-bottom:8px;color:var(--mute)}
+  .stagebox{width:100%;aspect-ratio:16/9;position:relative;overflow:hidden;border:2.5px solid var(--k);box-shadow:10px 10px 0 var(--k);background:var(--c)}
+  .stagebox .stage{position:absolute;left:0;top:0}
+  .side{flex:none;width:390px}
+  .phone{min-height:720px}
+  .note{font-size:13px;color:var(--mute);margin-top:22px;max-width:390px;line-height:1.5}
+  @media (max-width:980px){
+    .screen{display:none}
+    .wrap{padding:16px 12px 32px;justify-content:center}
+    .side{width:100%;max-width:460px}
+    .phone{width:100%;min-height:calc(100dvh - 120px)}
+    .nav .links .hide-s{display:none}
+    .brand{font-size:17px}
+    .side>.label{display:none}
+    .phone{border:0;border-radius:0;padding:6px 6px 20px}
+  }
+</style>
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="./"><i>✱</i>Servicescape Challenge</a>
+  <nav class="links mono"><a class="hide-s" href="./#how">How it works</a><a href="host.html">Host live</a><a href="./">About</a></nav>
+  <div class="prog" id="progress"></div>
+</header>
+<main class="wrap">
+  <section class="screen" aria-label="Big screen view">
+    <div class="label mono">What the class sees on the projector</div>
+    <div class="stagebox" id="stagebox"><div class="stage" id="stage"></div></div>
+  </section>
+  <section class="side" aria-label="Your phone">
+    <div class="label mono">Your phone</div>
+    <div class="phone" id="phone"></div>
+    <p class="note">Solo mode: the other 24 players are simulated, so their answers and words are made up. The questions and findings come from Wang et al. (2025).</p>
+  </section>
+</main>
+<script type="module" src="assets/solo.js"></script>
+</body>
+</html>
