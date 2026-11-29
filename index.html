@@ -175,8 +175,8 @@
         <table>
           <thead><tr><th>Sector</th><th class="col-goal">Customer's main goal</th><th>Strongest dimension</th><th style="text-align:right">ρ</th></tr></thead>
           <tbody>
-            <tr><td>Airport</td><td class="col-goal">Get from A to B</td><td>Signs & symbols</td><td class="num">0.76</td></tr>
-            <tr><td>Convention centre</td><td class="col-goal">Explore freely</td><td>Layout & functionality</td><td class="num">0.56</td></tr>
+            <tr><td>Airport</td><td class="col-goal">Get from A to B</td><td>Signs, symbols & artifacts</td><td class="num">0.76</td></tr>
+            <tr><td>Convention centre</td><td class="col-goal">Explore freely</td><td>Spatial layout & functionality</td><td class="num">0.56</td></tr>
             <tr><td>Retail</td><td class="col-goal">Enjoy and relax</td><td>Ambient conditions</td><td class="num">0.79</td></tr>
             <tr class="hi"><td>Restaurant</td><td class="col-goal">Mixed: taste, mood, company</td><td>Employees</td><td class="num">0.80</td></tr>
           </tbody>
@@ -198,7 +198,7 @@
       <div><h3>Realtime rooms</h3><p>Firebase Realtime Database syncs the host and every phone. Each game gets its own five-letter room.</p></div>
       <div><h3>Fair speed scoring</h3><p>Answers carry server timestamps, so a slow phone doesn't cost points: 1,000 for instant, 500 at the buzzer.</p></div>
       <div><h3>Security rules</h3><p>Only the host can advance slides. One answer per player, accepted only while the timer is open.</p></div>
-      <div><h3>Hand-drawn SVG</h3><p>Nine line illustrations in the deck's style, animated with CSS and paused for reduced-motion users.</p></div>
+      <div><h3>Exploded 3D café</h3><p>A small 3D renderer written from scratch: the café splits into the five dimensions, follows the mouse, tilts with your phone, and jiggles when the class pokes it.</p></div>
       <div><h3>Three ways to play</h3><p>Live with Firebase, an offline demo across browser tabs, or solo with simulated classmates, all on one game engine.</p></div>
       <div><h3>Plain web</h3><p>Vanilla JavaScript modules and CSS, hosted free on GitHub Pages. It loads fast on a campus network.</p></div>
     </div>
@@ -225,7 +225,7 @@
   const mini = document.getElementById('mini'), st = document.getElementById('miniStage');
   const q1 = SLIDES.find(s => s.id === 'q1');
   const draw = () => {
-    renderStage(st, { slide: q1, phase: 'reveal', idx: 1, total: SLIDES.length, mode: 'solo', counts: [2, 4, 2, 17],
+    renderStage(st, { slide: q1, phase: 'reveal', idx: 1, total: SLIDES.length, mode: 'solo', counts: [2, 4, 15, 2, 2],
       players: [], answered: 25, left: 0, leftExact: 0, board: [], words: [] });
     st.style.transform = `scale(${mini.clientWidth / 1600})`;
   };

@@ -24,7 +24,7 @@ I built this for a team article presentation in Cross-Cultural Marketing at Nati
    - a live word cloud the host can moderate by clicking words
    - a closing takeaway
 
-Presenter keys: `→` / `Space` / clicker = next step, `←` = back, `F` = fullscreen.
+Presenter keys: `→` / `Space` / clicker = next step, `←` = back, `F` = fullscreen. Add `?no3d` to any page to switch the 3D off.
 
 ## Features
 
@@ -35,6 +35,8 @@ Presenter keys: `→` / `Space` / clicker = next step, `←` = back, `F` = fulls
   - live (Firebase)
   - offline demo across browser tabs (`localStorage` + `BroadcastChannel`)
   - solo, with 24 simulated classmates running in memory
+- **Exploded 3D café.** A tiny 3D renderer written from scratch on `<canvas>` (no libraries). The café splits into five floating layers, one per servicescape dimension, follows the mouse on the big screen, and turns with the phone's tilt or a drag. At each reveal, the winning layer lifts out and lights up.
+- **Poke the big screen.** While waiting, players tap **Poke** on their phones; the café jiggles and their name floats up on the projector. Pokes are stored outside the room data, so 30 tapping phones don't slow down anyone's quiz.
 - **Hand-drawn animated SVG.** Nine line illustrations matching the presentation deck, animated with CSS and switched off for `prefers-reduced-motion` users.
 - **No framework, no build step.** Vanilla JavaScript modules and CSS, hosted on GitHub Pages.
 
@@ -52,6 +54,7 @@ assets/
   store.js            realtime store: Firebase, demo (tabs) and memory backends
   views.js            big-screen and phone rendering
   art.js              animated SVG illustrations
+  cafe3d.js           the exploded 3D café (canvas renderer, tilt, pokes)
   host.js · play.js · solo.js   page controllers
   firebase-config.js  your Firebase web config goes here
 database.rules.json   Realtime Database security rules

@@ -45,6 +45,9 @@ async function firebaseStore(room) {
     on: (p, cb) => D.onValue(r(p), s => cb(s.val())),
     onConnection: cb => D.onValue(D.ref(db, '.info/connected'), s => cb(!!s.val())),
     now: () => Date.now() + offset,
+    // Pokes are kept outside the room, so phones never download everyone's taps.
+    poke: n => D.set(D.ref(db, `pokes/${room}/${user.uid}`), { n, at: D.serverTimestamp() }),
+    onPokes: cb => D.onValue(D.ref(db, `pokes/${room}`), s => cb(s.val() || {})),
   };
 }
 
@@ -57,7 +60,7 @@ function demoStore(room) {
     try { sessionStorage.setItem('ssc-uid', uid); } catch { /* ignore */ }
   }
   const bc = 'BroadcastChannel' in window ? new BroadcastChannel(KEY) : null;
-  const subs = new Set();
+  const subs = new Set(), pokeSubs = new Set();
   const read = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };
   const parts = p => (p ? p.split('/').filter(Boolean) : []);
   const getAt = (t, p) => { let o = t; for (const k of parts(p)) { if (o == null) return null; o = o[k]; } return o ?? null; };
@@ -83,6 +86,16 @@ function demoStore(room) {
     on: (p, cb) => { const s = { p, cb }; subs.add(s); setTimeout(() => cb(structuredClone(getAt(read(), p))), 0); return () => subs.delete(s); },
     onConnection: cb => cb(true),
     now: () => Date.now(),
+    poke: n => {
+      const k = `${KEY}-pokes`, t = (() => { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch { return {}; } })();
+      t[uid] = { n, at: Date.now() }; localStorage.setItem(k, JSON.stringify(t)); bc?.postMessage('p'); pokeSubs.forEach(f => f(t));
+    },
+    onPokes: cb => {
+      const k = `${KEY}-pokes`, read = () => { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch { return {}; } };
+      pokeSubs.add(cb);
+      addEventListener('storage', e => { if (e.key === k) cb(read()); });
+      setTimeout(() => cb(read()), 0);
+    },
   });
 }
 

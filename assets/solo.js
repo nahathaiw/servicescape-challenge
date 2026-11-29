@@ -4,10 +4,11 @@ import { SLIDES } from './content.js';
 import { memoryStore, TS } from './store.js';
 import { derive, makeHost, rankOf } from './game.js';
 import { renderStage, renderPhone } from './views.js';
+import { poke, enableTilt } from './cafe3d.js';
 
 const BOTS = ['Mei', 'Arun', 'Ploy', 'Kai', 'Yu-Ting', 'Sam', 'Hao', 'Nina', 'Jun', 'Lucas', 'Aiko', 'Ben',
   'Fah', 'Wei', 'Omar', 'Lena', 'Tao', 'Mira', 'Jia', 'Noah', 'Pim', 'Ravi', 'Chen', 'Ana'];
-const WEIGHTS = { q1: [2, 4, 2, 16], q2: [5, 12, 3, 4], q3: [3, 3, 15, 3], p1: [5, 19], p2: [9, 15] };
+const WEIGHTS = { q1: [2, 4, 14, 2, 2], q2: [3, 2, 2, 14, 3], q3: [3, 3, 15, 3], p1: [5, 19], p2: [9, 15] };
 const WORDS = ['rude staff', 'dirty toilet', 'slow service', 'cockroach', 'rude staff', 'bad smell', 'cold food',
   'overpriced', 'too loud', 'rude staff', 'hair in food', 'dirty', 'long wait', 'ignored', 'sticky tables',
   'slow service', 'dirty toilet', 'bad food'];
@@ -27,7 +28,7 @@ const rand = (a, b) => a + Math.random() * (b - a);
 await store.set('owner', 'host');
 await store.set('state', { i: 0, id: 'lobby', phase: 'ready' });
 
-let seen = '', pendingBots = [], autoPoll = '';
+let seen = '', pendingBots = [], autoPoll = '', lastPoke = 0;
 function onState() {
   const d = derive(data, store.now()), id = d.slide.id, key = `${id}|${d.st.phase}`;
   if (key === seen) return;
@@ -55,7 +56,15 @@ const handlers = {
   join: async name => {
     await store.set('players/you', { name, joinedAt: TS });
     BOTS.forEach((n, i) => later(250 + i * 140, () => store.set(`players/b${i}`, { name: n, joinedAt: TS })));
+    // A few simulated classmates poke the screen while everyone waits.
+    for (let i = 0; i < 9; i++) later(rand(1500, 16000), () => { if (derive(data, store.now()).slide.type === 'lobby') poke(BOTS[Math.floor(Math.random() * BOTS.length)]); });
   },
+  poke: () => {
+    const now = Date.now();
+    if (now - lastPoke < 300) return;
+    lastPoke = now; poke(data.players?.you?.name);
+  },
+  tilt: async () => { await enableTilt(); phone._key = null; draw(); },
   answer: i => {
     const d = derive(data, store.now());
     if (d.st.phase !== 'question' || d.answers.you) return;

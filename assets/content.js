@@ -11,7 +11,7 @@ export const CORR_NOTE =
 
 export const DIMENSIONS = [
   ['Ambient conditions', 'Lighting, music, temperature, scent'],
-  ['Layout & functionality', 'How the space is arranged, and whether it works'],
+  ['Spatial layout & functionality', 'How the space is arranged, and whether it works'],
   ['Signs, symbols & artifacts', 'Directions, brand cues, décor and art'],
   ['Employees', 'The social atmosphere staff create'],
   ['Other customers', 'Who shares the space, and how crowded it feels'],
@@ -23,18 +23,18 @@ export const SLIDES = [
 
   { id: 'q1', type: 'quiz', n: 1, kicker: 'Quiz · Question 1 of 3', time: 20, art: 'airport',
     head: 'What matters most at the airport?',
-    sub: 'Which feature did the study link most strongly to satisfied travellers?',
-    opts: ['Comfortable seating', 'Friendly employees', 'Relaxing music', 'Clear directional signs'], correct: 3,
+    sub: 'Travellers mostly want to get from A to B. Which dimension had the strongest link with their satisfaction?',
+    opts: ['Ambient conditions', 'Spatial layout & functionality', 'Signs, symbols & artifacts', 'Employees', 'Other customers'], correct: 2,
     rho: 'ρ 0.76', explainK: 'In the study · Airports',
-    explain: 'Signs & symbols had the strongest link. Layout & functionality was close behind (ρ 0.71). Travellers mostly want to get from A to B.',
+    explain: 'Signs, symbols & artifacts had the strongest link. Spatial layout & functionality was close behind (ρ 0.71).',
     source: 'Source ✱ Wang et al. 2025, Table 3' },
 
   { id: 'q2', type: 'quiz', n: 2, kicker: 'Quiz · Question 2 of 3', time: 20, art: 'restaurant',
     head: 'What matters most in a restaurant?',
-    sub: "Which dimension had the strongest link with restaurant customers' satisfaction?",
-    opts: ['Interior decoration', 'Employees', 'Furniture arrangement', 'Other customers'], correct: 1,
+    sub: 'Diners come for a mix of things: taste, atmosphere and company. Which dimension had the strongest link with their satisfaction?',
+    opts: ['Ambient conditions', 'Spatial layout & functionality', 'Signs, symbols & artifacts', 'Employees', 'Other customers'], correct: 3,
     rho: 'ρ 0.80', explainK: 'In the study · Restaurants',
-    explain: 'Employees: the strongest effect in the whole study. Other customers came in at ρ 0.57.',
+    explain: 'Employees had the strongest effect in the whole study. Other customers came in at ρ 0.57.',
     source: 'Source ✱ Wang et al. 2025, Table 3' },
 
   { id: 'q3', type: 'quiz', n: 3, kicker: 'Quiz · Question 3 of 3', time: 20, art: 'lesson',
@@ -71,7 +71,7 @@ export const SLIDES = [
 ];
 
 export const QUIZ_IDS = SLIDES.filter(s => s.type === 'quiz').map(s => s.id);
-export const LETTERS = ['A', 'B', 'C', 'D'];
+export const LETTERS = ['A', 'B', 'C', 'D', 'E'];
 
 // Kahoot-style scoring: 1000 for an instant correct answer, down to 500 at the buzzer.
 export function scoreFor(elapsedMs, timeS) {

@@ -164,3 +164,19 @@ button{font:inherit;color:inherit;cursor:pointer}
 .mrow.ok{border-width:3px}.mrow.ok .bar{background:var(--y)}
 .qrbox .code.sm{font-size:56px;letter-spacing:0}
 .qrbox.solo{background:var(--c)}
+.opts.five{gap:12px}.opts.five .opt{height:80px}.opts.five .opt .l{width:84px;font-size:34px}.opts.five .opt .t{font-size:28px}.opts.five .opt .bar{left:84px}
+
+/* ---------- 3D café ---------- */
+.pic.c3d{padding:14px 14px 10px}
+.pic.c3d .frame canvas,.lob3d canvas,.t3d canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+.pic.c3d .cap{margin-top:6px}
+.players.with3d{padding-bottom:18px}
+.lob3d{flex:1;min-height:0;margin:-6px -8px 0}
+.players.with3d .chips{max-height:132px;overflow:hidden}
+.players.with3d .chip{font-size:19px;padding:6px 12px}
+.t3d{height:230px;padding:4px;background:var(--c)}
+.poke{border:2.5px solid var(--k);background:var(--y);min-height:56px;font-family:var(--display);font-weight:700;font-size:22px;text-transform:uppercase;width:100%}
+.poke.hit{animation:poke .25s ease}
+@keyframes poke{0%{transform:scale(1)}40%{transform:scale(.94)}100%{transform:scale(1)}}
+.tiltbtn{border:2px dashed var(--k);background:transparent;padding:10px;font-size:11px;letter-spacing:.08em;width:100%}
+.hint3d{font-size:11px;text-align:center}

@@ -26,7 +26,7 @@
           "$slide": {
             "$uid": {
               ".write": "auth != null && auth.uid === $uid && !data.exists() && root.child('rooms/' + $room + '/state/id').val() === $slide && root.child('rooms/' + $room + '/state/phase').val() === 'question'",
-              ".validate": "newData.child('c').isNumber() && newData.child('c').val() >= 0 && newData.child('c').val() <= 3 && newData.child('t').val() <= now"
+              ".validate": "newData.child('c').isNumber() && newData.child('c').val() >= 0 && newData.child('c').val() <= 4 && newData.child('t').val() <= now"
             }
           }
         },
@@ -39,7 +39,18 @@
             }
           }
         },
-        "$other": { ".validate": false }
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "pokes": {
+      "$room": {
+        ".read": true,
+        "$uid": {
+          ".write": "auth != null && auth.uid === $uid",
+          ".validate": "newData.child('n').isNumber() && newData.child('n').val() <= 100000"
+        }
       }
     }
   }

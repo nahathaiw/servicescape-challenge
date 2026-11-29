@@ -3,6 +3,7 @@ import { connect, DEMO, TS, newRoomCode } from './store.js';
 import { derive, makeHost } from './game.js';
 import { renderStage } from './views.js';
 import { qrSvg } from './qr.js';
+import { poke } from './cafe3d.js';
 
 const params = new URLSearchParams(location.search);
 let room = (params.get('room') || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
@@ -57,7 +58,20 @@ function draw() {
   $('pos').textContent = `${d.st.i + 1} / ${SLIDES.length}`;
 }
 
-store.on('', v => { data = v || {}; draw(); });
+let queued = false;
+const redraw = () => { if (queued) return; queued = true; requestAnimationFrame(() => { queued = false; draw(); }); };
+store.on('', v => { data = v || {}; redraw(); });
+
+// Pokes from phones jiggle the 3D café and float the poker's name up.
+let seenPokes = null;
+store.onPokes(all => {
+  const first = !seenPokes; seenPokes ||= {};
+  for (const [uid, p] of Object.entries(all)) {
+    const prev = seenPokes[uid] ?? (first ? p.n : 0);
+    seenPokes[uid] = p.n;
+    for (let i = 0; i < Math.min(3, p.n - prev); i++) setTimeout(() => poke(data.players?.[uid]?.name), i * 120);
+  }
+});
 store.onConnection(ok => { $('net').classList.toggle('off', !ok); $('net').title = ok ? 'Connected' : 'Reconnecting…'; });
 setInterval(() => { host.tick(); if (derive(data, store.now()).st.phase === 'question') draw(); }, 200);
 

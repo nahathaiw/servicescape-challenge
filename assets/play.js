@@ -2,6 +2,7 @@ import { connect, DEMO, TS } from './store.js';
 import { derive, rankOf } from './game.js';
 import { renderPhone } from './views.js';
 import { esc } from './content.js';
+import { poke, enableTilt } from './cafe3d.js';
 
 const params = new URLSearchParams(location.search);
 const room = (params.get('room') || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
@@ -65,8 +66,19 @@ async function start() {
       if (n < 3) store.set(`words/${store.uid}/w${n}`, text);
     },
     next: () => {},
+    poke: () => {
+      const now = Date.now();
+      if (now - lastPoke < 450) return;
+      lastPoke = now; pokes += 1; buzz(8);
+      poke(); // wiggle my own café too
+      Promise.resolve(store.poke(pokes)).catch(() => {});
+    },
+    tilt: async () => { await enableTilt(); el._key = null; draw(); },
   };
+  let lastPoke = 0, pokes = 0;
 
-  store.on('', v => { data = v || {}; draw(); });
+  let queued = false;
+  const redraw = () => { if (queued) return; queued = true; requestAnimationFrame(() => { queued = false; draw(); }); };
+  store.on('', v => { data = v || {}; redraw(); });
   setInterval(() => { if (derive(data, store.now()).st.phase === 'question') draw(); }, 250);
 }
